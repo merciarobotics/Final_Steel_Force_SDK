@@ -1,60 +1,136 @@
 package org.firstinspires.ftc.teamcode.autonomous;
 
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import static com.pedropathing.ivy.commands.Commands.*;
+
+import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import org.firstinspires.ftc.teamcode.mechanisms.DriveTrain;
+import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.PollenMotor;
+import org.firstinspires.ftc.teamcode.mechanisms.IntakeMotor;
+import org.firstinspires.ftc.teamcode.mechanisms.Servos;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous
+@Autonomous(name = "2 Tip Auto", group = "Autonomous")
 public class MecanumDrive extends OpMode {
-    DriveTrain driveTrain = new DriveTrain();
+    private Follower follower;
+    IntakeMotor intakeMotor = new IntakeMotor();
+    PollenMotor pollenMotor = new PollenMotor();
+    Servos servos = new Servos();
 
-    boolean completed = false;
+    int targetFlywheelRPM = 0;
+
+    public Command autoRoutine() {
+        return sequential(
+                instant(() -> targetFlywheelRPM = 2700),
+                waitUntil(() -> pollenMotor.getRPM() >= 2650),
+                instant(() -> servos.setPollenServo(1)),
+                instant(() -> servos.setBeltServo(1)),
+
+                waitMs(2700),
+
+                parallel(
+                        follow(follower, AutoPaths.startPosToFlower1Pos()),
+                        instant(() -> targetFlywheelRPM = 0),
+                        instant(() -> servos.setPollenServo(0)),
+                        instant(() -> servos.setArmServo(1)),
+                        instant(() -> intakeMotor.setIntakePower(1))
+                ),
+
+                waitMs(1500),
+
+                parallel(
+                        follow(follower, AutoPaths.flower1PosToStartPos()),
+                        instant(() -> servos.setArmServo(0)),
+                        instant(() -> intakeMotor.setIntakePower(0)),
+                        instant(() -> servos.setBeltServo(0)),
+                        instant(() -> targetFlywheelRPM = 2700)
+                ),
+
+                instant(() -> servos.setPollenServo(1)),
+                instant(() -> servos.setBeltServo(1)),
+
+                waitMs(3000),
+
+                parallel(
+                        follow(follower, AutoPaths.startPosToFlower2Pos()),
+                        instant(() -> targetFlywheelRPM = 0),
+                        instant(() -> servos.setPollenServo(0)),
+                        instant(() -> servos.setArmServo(1)),
+                        instant(() -> intakeMotor.setIntakePower(1))
+                ),
+
+                waitMs(1500),
+
+                parallel(
+                        follow(follower, AutoPaths.flower2PosToShootPos()),
+                        instant(() -> servos.setArmServo(0)),
+                        instant(() -> intakeMotor.setIntakePower(0)),
+                        instant(() -> servos.setBeltServo(0)),
+                        instant(() -> targetFlywheelRPM = 2700)
+                ),
+
+                instant(() -> servos.setPollenServo(1)),
+                instant(() -> servos.setBeltServo(1)),
+
+                waitMs(3000),
+
+                parallel(
+                        follow(follower, AutoPaths.shootPosToEndPos()),
+                        instant(() -> targetFlywheelRPM = 0),
+                        instant(() -> servos.setPollenServo(0)),
+                        instant(() -> servos.setArmServo(0)),
+                        instant(() -> servos.setBeltServo(0)),
+                        instant(() -> intakeMotor.setIntakePower(0))
+                )
+        );
+    }
 
     @Override
     public void init() {
-        driveTrain.init(hardwareMap);
+        Scheduler.reset();
+        follower = Constants.create(hardwareMap);
+        follower.setPose(AutoPaths.start);
+        follower.update();
+
+        intakeMotor.init(hardwareMap);
+        pollenMotor.initPIDF(hardwareMap);
+        servos.init(hardwareMap);
+    }
+
+    @Override
+    public void start() {
+        schedule(autoRoutine());
     }
 
     @Override
     public void loop() {
-        if (!completed) {
-            /*
-            The `try-catch` blocks pauses the current thread for a specific amount of time
-            (2000 - 2 seconds, 500 - half of a second) and handle any interruption,
-            restoring the thread’s interrupted status and exiting the current method if interrupted.
-            */
+        follower.update();
+        Scheduler.execute();
 
-            driveTrain.drive(1,0, 0);
-
-            try {
-                Thread.sleep(2000);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return;
-            }
-
-            driveTrain.drive(0,0, 0);
-
-            try {
-                Thread.sleep(500);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return;
-            }
-
-            driveTrain.drive(-1,0,0);
-
-            try {
-                Thread.sleep(2000);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return;
-            }
-
-            driveTrain.drive(0,0,0);
-
-            completed = true;
+        if (targetFlywheelRPM > 0) {
+            pollenMotor.setMotorRPM(targetFlywheelRPM);
+        } else {
+            pollenMotor.setPollenMotor(0);
         }
+
+        telemetry.addData("x", follower.pose().x());
+        telemetry.addData("y", follower.pose().y());
+        telemetry.addData("heading", follower.pose().heading());
+
+        telemetry.addData("Pollen Motor RPM", pollenMotor.getRPM());
+
+        if (follower.currentPath() != null) {
+            telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
+            telemetry.addData("Path number", follower.pathIndex());
+        }
+
+        telemetry.update();
     }
 }

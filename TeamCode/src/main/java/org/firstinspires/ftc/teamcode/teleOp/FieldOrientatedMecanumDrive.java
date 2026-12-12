@@ -105,7 +105,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         if (gamepad1.dpadLeftWasReleased()) { nectarMotorTargetRPM -= 10; }
 
         if (activatePollen) {
-            pollenMotor.setMotorRPM(pollenMotorTargetRPM *pollen_motor_c);
+            pollenMotor.setMotorRPM(pollenMotorTargetRPM * pollen_motor_c);
             if (pollenMotor.getRPM() > 1000) {
                 pollenMotorTargetRPM = 2700;
                 servos.setPollenServo(1);
