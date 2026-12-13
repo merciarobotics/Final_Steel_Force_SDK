@@ -17,8 +17,8 @@ import org.firstinspires.ftc.teamcode.mechanisms.IntakeMotor;
 import org.firstinspires.ftc.teamcode.mechanisms.Servos;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "2 Tip Auto", group = "Autonomous")
-public class MecanumDrive extends OpMode {
+@Autonomous(name = "Left Side Auto", group = "Autonomous")
+public class MecanumDriveLeft extends OpMode {
     private Follower follower;
     IntakeMotor intakeMotor = new IntakeMotor();
     PollenMotor pollenMotor = new PollenMotor();
@@ -33,10 +33,10 @@ public class MecanumDrive extends OpMode {
                 instant(() -> servos.setPollenServo(1)),
                 instant(() -> servos.setBeltServo(1)),
 
-                waitMs(2700),
+                waitMs(3000),
 
                 parallel(
-                        follow(follower, AutoPaths.startPosToFlower1Pos()),
+                        follow(follower, AutoPathsLeft.startPosToFlower1Pos()),
                         instant(() -> targetFlywheelRPM = 0),
                         instant(() -> servos.setPollenServo(0)),
                         instant(() -> servos.setArmServo(1)),
@@ -46,7 +46,7 @@ public class MecanumDrive extends OpMode {
                 waitMs(1500),
 
                 parallel(
-                        follow(follower, AutoPaths.flower1PosToStartPos()),
+                        follow(follower, AutoPathsLeft.flower1PosToStartPos()),
                         instant(() -> servos.setArmServo(0)),
                         instant(() -> intakeMotor.setIntakePower(0)),
                         instant(() -> servos.setBeltServo(0)),
@@ -59,7 +59,7 @@ public class MecanumDrive extends OpMode {
                 waitMs(3000),
 
                 parallel(
-                        follow(follower, AutoPaths.startPosToFlower2Pos()),
+                        follow(follower, AutoPathsLeft.startPosToFlower2Pos()),
                         instant(() -> targetFlywheelRPM = 0),
                         instant(() -> servos.setPollenServo(0)),
                         instant(() -> servos.setArmServo(1)),
@@ -69,7 +69,7 @@ public class MecanumDrive extends OpMode {
                 waitMs(1500),
 
                 parallel(
-                        follow(follower, AutoPaths.flower2PosToShootPos()),
+                        follow(follower, AutoPathsLeft.flower2PosToShootPos()),
                         instant(() -> servos.setArmServo(0)),
                         instant(() -> intakeMotor.setIntakePower(0)),
                         instant(() -> servos.setBeltServo(0)),
@@ -82,7 +82,7 @@ public class MecanumDrive extends OpMode {
                 waitMs(3000),
 
                 parallel(
-                        follow(follower, AutoPaths.shootPosToEndPos()),
+                        follow(follower, AutoPathsLeft.shootPosToEndPos()),
                         instant(() -> targetFlywheelRPM = 0),
                         instant(() -> servos.setPollenServo(0)),
                         instant(() -> servos.setArmServo(0)),
@@ -96,7 +96,7 @@ public class MecanumDrive extends OpMode {
     public void init() {
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
-        follower.setPose(AutoPaths.start);
+        follower.setPose(AutoPathsLeft.start);
         follower.update();
 
         intakeMotor.init(hardwareMap);

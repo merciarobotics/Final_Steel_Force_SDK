@@ -6,7 +6,7 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 
-public class AutoPaths {
+public class AutoPathsLeft {
 
     private static final PoseFactory poseFactory = PoseFactory.degrees();
 
