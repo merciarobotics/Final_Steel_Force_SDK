@@ -100,7 +100,7 @@ public class MecanumDriveRight extends OpMode {
         follower.update();
 
         intakeMotor.init(hardwareMap);
-        pollenMotor.initPIDF(hardwareMap);
+        pollenMotor.init(hardwareMap);
         servos.init(hardwareMap);
     }
 

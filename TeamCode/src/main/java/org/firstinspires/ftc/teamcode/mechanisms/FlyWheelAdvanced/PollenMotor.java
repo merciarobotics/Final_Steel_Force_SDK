@@ -6,39 +6,26 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class PollenMotor {
     private DcMotorEx flyWheelMotor;
+    final double ENCODER_CPM = 28;
+    /*
+    kS (constant static) is the amount of voltage needed to initially get past the static friction
+    kV (constant voltage) amount of voltage needed to maintain flywheel at desired RPM
+    kP (constant proportional) is a proportional constant where the further away from our target RPM brings us closer
+     */
+    double kS = 0.1305;
+    double kV = 0.000168;
+    double kP = 0.000330;
+
 
     public void init(HardwareMap hwMap) {
         flyWheelMotor = hwMap.get(DcMotorEx.class, "pollen_shooter");
-
+        flyWheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flyWheelMotor.setDirection(DcMotorEx.Direction.FORWARD);
     }
 
     public void setPollenMotor(double  power) {
         flyWheelMotor.setPower(power);
     }
-
-    // --------------- PIDF Tuning Logic ------------------------
-
-    // https://www.youtube.com/watch?v=KVPdbWcAyUY
-
-    // we create another init method as PIDF tuning works without encoding
-    public void initPIDF(HardwareMap hwMap) {
-        flyWheelMotor = hwMap.get(DcMotorEx.class, "pollen_shooter");
-        flyWheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        flyWheelMotor.setDirection(DcMotorEx.Direction.FORWARD);
-    }
-
-    final double ENCODER_CPM = 28;
-
-    double kS = 0.1305;
-    double kV = 0.000168;
-    double kP = 0.000330;
-
-    /*
-    kS (constant static) is the amount of voltage needed to initially get past the static friction
-    kV (constant voltage) amount of voltage needed to maintain flywheel at desired RPM
-    kP (constant proportional) is a proportional constant where the further away from our target RPM brings us closer
-     */
 
     public double getTicksPerSec() {
         // cast into a DcMotorEx class as that class has more methods than the basic DcMotor, if wanted we could just turn it into a base Dc Motor

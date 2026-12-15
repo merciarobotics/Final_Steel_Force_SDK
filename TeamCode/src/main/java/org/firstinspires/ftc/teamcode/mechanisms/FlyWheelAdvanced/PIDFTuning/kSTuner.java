@@ -17,7 +17,7 @@ public class kSTuner extends OpMode {
 
     @Override
     public void init() {
-        flyWheelMotor.initPIDF(hardwareMap);
+        flyWheelMotor.init(hardwareMap);
     }
 
     @Override

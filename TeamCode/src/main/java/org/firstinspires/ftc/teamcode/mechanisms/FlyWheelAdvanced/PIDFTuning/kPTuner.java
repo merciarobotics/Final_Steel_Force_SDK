@@ -23,7 +23,7 @@ public class kPTuner extends OpMode {
 
     @Override
     public void init() {
-        flyWheelMotor.initPIDF(hardwareMap);
+        flyWheelMotor.init(hardwareMap);
     }
 
     @Override
