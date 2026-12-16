@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.teleOp;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.mechanisms.PollenTransferMotor;
 import org.firstinspires.ftc.teamcode.mechanisms.Servos;
 import org.firstinspires.ftc.teamcode.mechanisms.DriveTrain;
 import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.PollenMotor;
@@ -15,6 +16,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
     IntakeMotor intakeMotor = new IntakeMotor();
     PollenMotor pollenMotor = new PollenMotor();
     NectarMotor nectarMotor = new NectarMotor();
+    PollenTransferMotor pollenTransferMotor = new PollenTransferMotor();
     Servos servos = new Servos();
 
     @Override
@@ -63,13 +65,13 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
         if (gamepad1.circle) {
             intakeMotor.setIntakePower(intake_motor_c);
-            servos.setPollenServo(1);
+            pollenTransferMotor.setPollenTransferMotor(1);
             servos.setBeltServo(1);
             servos.setNectarServo(1);
             servoState = true;
         } else {
             intakeMotor.setIntakePower(0);
-            servos.setPollenServo(0);
+            pollenTransferMotor.setPollenTransferMotor(0);
             servos.setBeltServo(0);
             servoState = false;
         }
@@ -108,13 +110,13 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             pollenMotor.setMotorRPM(pollenMotorTargetRPM * pollen_motor_c);
             if (pollenMotor.getRPM() > 1000) {
                 pollenMotorTargetRPM = 2700;
-                servos.setPollenServo(1);
+                pollenTransferMotor.setPollenTransferMotor(1);
                 servos.setBeltServo(1);
                 servoState = true;
             }
         } else {
             pollenMotor.setPollenMotor(0);
-            servos.setPollenServo(0);
+            pollenTransferMotor.setPollenTransferMotor(0);
             servos.setBeltServo(0);
             servoState = false;
             pollenMotorTargetRPM = 1500;

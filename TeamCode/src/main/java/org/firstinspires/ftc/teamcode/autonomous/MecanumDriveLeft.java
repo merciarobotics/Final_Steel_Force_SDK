@@ -14,6 +14,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.PollenMotor;
 import org.firstinspires.ftc.teamcode.mechanisms.IntakeMotor;
+import org.firstinspires.ftc.teamcode.mechanisms.PollenTransferMotor;
 import org.firstinspires.ftc.teamcode.mechanisms.Servos;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -23,6 +24,7 @@ public class MecanumDriveLeft extends OpMode {
     IntakeMotor intakeMotor = new IntakeMotor();
     PollenMotor pollenMotor = new PollenMotor();
     Servos servos = new Servos();
+    PollenTransferMotor pollenTransferMotor = new PollenTransferMotor();
 
     int targetFlywheelRPM = 0;
 
@@ -30,7 +32,7 @@ public class MecanumDriveLeft extends OpMode {
         return sequential(
                 instant(() -> targetFlywheelRPM = 2700),
                 waitUntil(() -> pollenMotor.getRPM() >= 2650),
-                instant(() -> servos.setPollenServo(1)),
+                instant(() -> pollenTransferMotor.setPollenTransferMotor(1)),
                 instant(() -> servos.setBeltServo(1)),
 
                 waitMs(3000),
@@ -38,7 +40,7 @@ public class MecanumDriveLeft extends OpMode {
                 parallel(
                         follow(follower, AutoPathsLeft.startPosToFlower1Pos()),
                         instant(() -> targetFlywheelRPM = 0),
-                        instant(() -> servos.setPollenServo(0)),
+                        instant(() -> pollenTransferMotor.setPollenTransferMotor(0)),
                         instant(() -> servos.setArmServo(1)),
                         instant(() -> intakeMotor.setIntakePower(1))
                 ),
@@ -53,7 +55,7 @@ public class MecanumDriveLeft extends OpMode {
                         instant(() -> targetFlywheelRPM = 2700)
                 ),
 
-                instant(() -> servos.setPollenServo(1)),
+                instant(() -> pollenTransferMotor.setPollenTransferMotor(1)),
                 instant(() -> servos.setBeltServo(1)),
 
                 waitMs(3000),
@@ -61,7 +63,7 @@ public class MecanumDriveLeft extends OpMode {
                 parallel(
                         follow(follower, AutoPathsLeft.startPosToFlower2Pos()),
                         instant(() -> targetFlywheelRPM = 0),
-                        instant(() -> servos.setPollenServo(0)),
+                        instant(() -> pollenTransferMotor.setPollenTransferMotor(0)),
                         instant(() -> servos.setArmServo(1)),
                         instant(() -> intakeMotor.setIntakePower(1))
                 ),
@@ -76,7 +78,7 @@ public class MecanumDriveLeft extends OpMode {
                         instant(() -> targetFlywheelRPM = 2700)
                 ),
 
-                instant(() -> servos.setPollenServo(1)),
+                instant(() -> pollenTransferMotor.setPollenTransferMotor(1)),
                 instant(() -> servos.setBeltServo(1)),
 
                 waitMs(3000),
@@ -84,7 +86,7 @@ public class MecanumDriveLeft extends OpMode {
                 parallel(
                         follow(follower, AutoPathsLeft.shootPosToEndPos()),
                         instant(() -> targetFlywheelRPM = 0),
-                        instant(() -> servos.setPollenServo(0)),
+                        instant(() -> pollenTransferMotor.setPollenTransferMotor(0)),
                         instant(() -> servos.setArmServo(0)),
                         instant(() -> servos.setBeltServo(0)),
                         instant(() -> intakeMotor.setIntakePower(0))

@@ -5,14 +5,12 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class Servos {
-    private CRServo pollenServo;
     private CRServo beltServo;
     private CRServo nectarServo;
     private Servo armServo;
 
     public void init(HardwareMap hwMap) {
 
-        pollenServo = hwMap.get(CRServo.class, "Pollen_Servo");
         beltServo = hwMap.get(CRServo.class, "Belt_Servo");
         nectarServo = hwMap.get(CRServo.class, "Nectar_Servo");
 
@@ -20,10 +18,6 @@ public class Servos {
         armServo.setDirection(Servo.Direction.FORWARD);
         armServo.scaleRange(0.0, 1.0);
 
-    }
-
-    public void setPollenServo(double power) {
-        pollenServo.setPower(power);
     }
 
     public void setBeltServo(double power) {
