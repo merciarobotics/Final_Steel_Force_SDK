@@ -26,14 +26,15 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         pollenMotor.initPIDF(hardwareMap);
         nectarMotor.initPIDF(hardwareMap);
         servos.init(hardwareMap);
+        pollenTransferMotor.init(hardwareMap);
     }
 
     double forward, strafe, rotate;
     int intake_motor_c = 1;
     int pollen_motor_c = 1;
     int nectar_motor_c = 1;
-    int pollenMotorTargetRPM = 1500;
-    int nectarMotorTargetRPM = 1500;
+    int pollenMotorTargetRPM = 2700;
+    int nectarMotorTargetRPM = 2700;
     boolean reverseIntake = false;
     boolean reversePollenMotor = false;
     boolean reverseNectarMotor = false;
@@ -108,8 +109,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
         if (activatePollen) {
             pollenMotor.setMotorRPM(pollenMotorTargetRPM * pollen_motor_c);
-            if (pollenMotor.getRPM() > 1000) {
-                pollenMotorTargetRPM = 2700;
+            if (pollenMotor.getRPM() > 2000) {
                 pollenTransferMotor.setPollenTransferMotor(1);
                 servos.setBeltServo(1);
                 servoState = true;
@@ -119,7 +119,6 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             pollenTransferMotor.setPollenTransferMotor(0);
             servos.setBeltServo(0);
             servoState = false;
-            pollenMotorTargetRPM = 1500;
         }
 
         if (gamepad1.rightBumperWasReleased()) {
@@ -133,8 +132,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
         if (activateNectar) {
             nectarMotor.setMotorRPM(nectarMotorTargetRPM * nectar_motor_c);
-            if (nectarMotor.getRPM() > 1000) {
-                nectarMotorTargetRPM = 2700;
+            if (nectarMotor.getRPM() > 2000) {
                 servos.setNectarServo(1);
                 servoState = true;
             }
@@ -142,7 +140,6 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             nectarMotor.setNectarMotor(0);
             servos.setNectarServo(0);
             servoState = false;
-            nectarMotorTargetRPM = 1500;
         }
 
         // ------------- Telemetry ------------------
