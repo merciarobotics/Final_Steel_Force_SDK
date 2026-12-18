@@ -33,8 +33,8 @@ public class FieldOrientatedMecanumDrive extends OpMode {
     int intake_motor_c = 1;
     int pollen_motor_c = 1;
     int nectar_motor_c = 1;
-    int pollenMotorTargetRPM = 2700;
-    int nectarMotorTargetRPM = 2700;
+    int pollenMotorTargetRPM = 2800;
+    int nectarMotorTargetRPM = 2800;
     boolean reverseIntake = false;
     boolean reversePollenMotor = false;
     boolean reverseNectarMotor = false;
@@ -48,11 +48,11 @@ public class FieldOrientatedMecanumDrive extends OpMode {
     public void loop() {
         // --------------- Drive Train Logic ----------------
 
-        forward = -gamepad1.left_stick_y;
+        forward = gamepad1.left_stick_y;
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
 
-        driveTrain.drive(forward, strafe, rotate);
+        driveTrain.driveFieldRelative(forward, strafe, rotate);
 
         // --------------- Intake Logic ----------------
 
@@ -109,7 +109,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
         if (activatePollen) {
             pollenMotor.setMotorRPM(pollenMotorTargetRPM * pollen_motor_c);
-            if (pollenMotor.getRPM() > 2000) {
+            if (pollenMotor.getRPM() > 2700) {
                 pollenTransferMotor.setPollenTransferMotor(1);
                 servos.setBeltServo(1);
                 servoState = true;
@@ -132,7 +132,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
         if (activateNectar) {
             nectarMotor.setMotorRPM(nectarMotorTargetRPM * nectar_motor_c);
-            if (nectarMotor.getRPM() > 2000) {
+            if (nectarMotor.getRPM() > 2700) {
                 servos.setNectarServo(1);
                 servoState = true;
             }
