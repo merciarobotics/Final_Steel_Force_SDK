@@ -13,22 +13,7 @@ import org.firstinspires.ftc.teamcode.pedro.procedures.Tests;
 
 public class Tuning {
     @Tuner
-    public static Procedure mecanumTuner() {
-        return new MecanumTuner();
+    public static Procedure tests() {
+        return new Tests(hardwareMap -> new Mecanum(hardwareMap, Constants.driveConfig), (hardwareMap -> new OTOSLocalizer(hardwareMap, Constants.localizerConfig)), () -> new Foresight(Constants.foresightConfig));
     }
-
-    @Tuner
-    public static Procedure otosTuner() {
-        return new OTOSTuner();
-    }
-
-//    @Tuner
-//    public static Procedure foresightTuner() {
-//        return new ForesightTuner((hardwareMap) -> new OTOSLocalizer(hardwareMap, Constants.localizerConfig), (hardwareMap) -> new Mecanum(hardwareMap, Constants.drivetrainConfig));
-//    }
-
-//    @Tuner
-//    public static Procedure tests() {
-//        return new Tests(hardwareMap -> new Mecanum(hardwareMap, Constants.drivetrainConfig), (hardwareMap -> new OTOSLocalizer(hardwareMap, Constants.localizerConfig)), () -> new Foresight(Constants.foresightConfig));
-//    }
 }

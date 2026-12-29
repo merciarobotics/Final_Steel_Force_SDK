@@ -24,15 +24,16 @@ public class MecanumDriveLeft extends OpMode {
     IntakeMotor intakeMotor = new IntakeMotor();
     PollenMotor pollenMotor = new PollenMotor();
     Servos servos = new Servos();
-    PollenTransferMotor pollenTransferMotor = new PollenTransferMotor();
+   PollenTransferMotor pollenTransferMotor = new PollenTransferMotor();
 
     int targetFlywheelRPM = 0;
+    double pollenTransferPower = 0;
 
     public Command autoRoutine() {
         return sequential(
                 instant(() -> targetFlywheelRPM = 2700),
-                waitUntil(() -> pollenMotor.getRPM() >= 2650),
-                instant(() -> pollenTransferMotor.setPollenTransferMotor(1)),
+                waitUntil(() -> pollenMotor.getRPM() >= 2300),
+                instant(() -> pollenTransferPower = 1),
                 instant(() -> servos.setBeltServo(1)),
 
                 waitMs(3000),
@@ -116,11 +117,8 @@ public class MecanumDriveLeft extends OpMode {
         follower.update();
         Scheduler.execute();
 
-        if (targetFlywheelRPM > 0) {
-            pollenMotor.setMotorRPM(targetFlywheelRPM);
-        } else {
-            pollenMotor.setPollenMotor(0);
-        }
+        pollenMotor.setMotorRPM(targetFlywheelRPM);
+        pollenTransferMotor.setPollenTransferMotor(pollenTransferPower);
 
         telemetry.addData("x", follower.pose().x());
         telemetry.addData("y", follower.pose().y());
@@ -132,7 +130,5 @@ public class MecanumDriveLeft extends OpMode {
             telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
             telemetry.addData("Path number", follower.pathIndex());
         }
-
-        telemetry.update();
     }
 }
