@@ -109,7 +109,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
         if (activatePollen) {
             pollenMotor.setMotorRPM(pollenMotorTargetRPM * pollen_motor_c);
-            if (pollenMotor.getRPM() > 2700) {
+            if (pollenMotor.getRPM() > 2300) { // minimum rpm needed to ensure all shots go in, NOT TARGET RPM
                 pollenTransferMotor.setPollenTransferMotor(1);
                 servos.setBeltServo(1);
                 servoState = true;

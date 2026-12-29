@@ -27,13 +27,12 @@ public class MecanumDriveLeft extends OpMode {
    PollenTransferMotor pollenTransferMotor = new PollenTransferMotor();
 
     int targetFlywheelRPM = 0;
-    double pollenTransferPower = 0;
 
     public Command autoRoutine() {
         return sequential(
                 instant(() -> targetFlywheelRPM = 2700),
                 waitUntil(() -> pollenMotor.getRPM() >= 2300),
-                instant(() -> pollenTransferPower = 1),
+                instant(() -> pollenTransferMotor.setPollenTransferMotor(1)),
                 instant(() -> servos.setBeltServo(1)),
 
                 waitMs(3000),
@@ -105,6 +104,7 @@ public class MecanumDriveLeft extends OpMode {
         intakeMotor.init(hardwareMap);
         pollenMotor.initPIDF(hardwareMap);
         servos.init(hardwareMap);
+        pollenTransferMotor.init(hardwareMap);
     }
 
     @Override
@@ -118,7 +118,6 @@ public class MecanumDriveLeft extends OpMode {
         Scheduler.execute();
 
         pollenMotor.setMotorRPM(targetFlywheelRPM);
-        pollenTransferMotor.setPollenTransferMotor(pollenTransferPower);
 
         telemetry.addData("x", follower.pose().x());
         telemetry.addData("y", follower.pose().y());
