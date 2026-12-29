@@ -31,7 +31,7 @@ public class MecanumDriveRight extends OpMode {
     public Command autoRoutine() {
         return sequential(
                 instant(() -> targetFlywheelRPM = 2700),
-                waitUntil(() -> pollenMotor.getRPM() >= 2650),
+                waitUntil(() -> pollenMotor.getRPM() >= 2300),
                 instant(() -> pollenTransferMotor.setPollenTransferMotor(1)),
                 instant(() -> servos.setBeltServo(1)),
 
@@ -104,6 +104,7 @@ public class MecanumDriveRight extends OpMode {
         intakeMotor.init(hardwareMap);
         pollenMotor.initPIDF(hardwareMap);
         servos.init(hardwareMap);
+        pollenTransferMotor.init(hardwareMap);
     }
 
     @Override
@@ -116,11 +117,7 @@ public class MecanumDriveRight extends OpMode {
         follower.update();
         Scheduler.execute();
 
-        if (targetFlywheelRPM > 0) {
-            pollenMotor.setMotorRPM(targetFlywheelRPM);
-        } else {
-            pollenMotor.setPollenMotor(0);
-        }
+        pollenMotor.setMotorRPM(targetFlywheelRPM);
 
         telemetry.addData("x", follower.pose().x());
         telemetry.addData("y", follower.pose().y());
@@ -132,7 +129,5 @@ public class MecanumDriveRight extends OpMode {
             telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
             telemetry.addData("Path number", follower.pathIndex());
         }
-
-        telemetry.update();
     }
 }

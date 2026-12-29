@@ -10,7 +10,7 @@ public class AutoPathsRight {
 
     private static final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75);
 
-    public static final Pose start = poseFactory.of(58.4317, 12.0528, 270);
+    public static final Pose start = poseFactory.of(57.5053, 8.1158, 270);
     public static final Pose startPosToFlower1Pos = poseFactory.of(12.2919, 46.7073, 180);
     public static final Pose startPosToFlower1PosControl1 = poseFactory.of(55.9577, 31.5325, 0);
     public static final Pose startPosToFlower1PosControl2 = poseFactory.of(26.1366, 49.5218, 0);
